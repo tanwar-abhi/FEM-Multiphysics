@@ -1,12 +1,9 @@
 #pragma once
 
 #include "solverInputs.hpp"
-// #include "materialBase.hpp"
 
 #include <spdlog/spdlog.h>
 #include <Eigen/Core>
-
-#include <optional>
 
 enum class SolidMaterialType
 {
@@ -29,10 +26,6 @@ class Solid
     ~Solid();
 
     // Solid(const float& E, const float& NU, const double& density, const double& angularVelocity=0);
-
-    // // Static function so that it can be used without an object, this function reads all material properties into a vector,
-    // each element is a different material, defined by user in material input file
-    // std::vector<Solid> readMaterialInputs();
 
     Eigen::MatrixXd HookesLawTensor(const EquationType& eqnType);
 

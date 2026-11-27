@@ -3,16 +3,9 @@
 #include <Eigen/Core>
 
 #include <jsoncpp/json/value.h>
-#include <jsoncpp/json/json.h>
 #include <spdlog/spdlog.h>
 
 #include <string>
-#include <fstream>
-#include <iostream>
-#include <optional>
-
-// #include "materialBase.hpp"
-
 
 enum class ThermalMaterialType
 {
@@ -60,8 +53,6 @@ class Thermal
     static void readThermalMaterialInputs(const Json::Value& materialConfigJson, std::vector<Thermal>& thermalVector);
 
     // void setInputDirectory(const std::string& inputJsonDirectory);
-
-    // std::string getInputDirectory();
 
     Eigen::MatrixXd getThermalConductivity(const int& dimension);
 };

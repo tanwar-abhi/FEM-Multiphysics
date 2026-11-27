@@ -87,7 +87,7 @@ void setSpdLogLevel(const std::string& envVariable)
         std::cout<<"Setting Log level = "<<logLevel<<std::endl;
     }
     else{
-        std::cout<<"LogLevel not defined, setting default logLevel = INFO\n";
+        std::cout<<"Environment variable="<<envLogLevel << ", not defined, setting default logLevel = INFO\n";
         spdlog::set_level(spdlog::level::info);
     }
 }
