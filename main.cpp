@@ -59,6 +59,9 @@ int main()
         return -2;
     }
 
+    // // Create an object of super class containing all boundary conditions
+    // BoundaryConditions boundary;
+    // boundary.readBoundaryInputs();
 
     return 0;
 }

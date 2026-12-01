@@ -4,8 +4,17 @@
 #include <map>
 
 
-namespace Neuman
+namespace Neumann
 {
+	enum class BoundaryType
+	{
+		Constant,
+		Temporal,
+		ConstantNodalFile,
+		TemporalNodalFile,
+		Unknown
+	};
+
 	enum class  BoundaryVariable
 	{
 		Displacement_X,
@@ -22,13 +31,7 @@ namespace Neuman
 		Unknown
 	};
 
-	enum class BoundaryType
-	{
-		
-	}
-	
-	
-	class NeumannBC
+	class Boundary
 	{
 		private:
 		std::string name;
@@ -40,14 +43,14 @@ namespace Neuman
 	
 		
 		public:
-		NeumannBC();
+		Boundary();
 	
-		NeumannBC(const std::string& inputFileDirectory);
+		Boundary(const std::string& inputFileDirectory);
 	
-		~NeumannBC();
+		~Boundary();
 	
 		// Type of Variable defined on the Neumann Boundary
-		NeumannBoundaryType variable = NeumannBoundaryType::Unknown;
+		BoundaryVariable variable = BoundaryVariable::Unknown;
 	
 		BoundaryType boundaryType = BoundaryType::Unknown;
 	
@@ -59,8 +62,6 @@ namespace Neuman
 	
 		void setMeshFileName(const std::string& fileName);
 		std::string getFileName() const;
-	
+
 	};
 }
-
-

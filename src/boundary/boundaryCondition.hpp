@@ -5,6 +5,7 @@
 #include <jsoncpp/json/value.h>
 
 #include "dirichletBC.hpp"
+#include "neumannBC.hpp"
 
 class BoundaryCondition
 {
@@ -12,11 +13,18 @@ class BoundaryCondition
 	std::string _inputFileName = "boundaryConfig.json";
 	std::string _directoryBoundaryJson;
 
+	void readDirichletInputs();
+	void readNeumannInputs();
+	void readInitialInputs();
+
 
 	public:
 	BoundaryCondition();
 	BoundaryCondition(const std::string& inputsJsonDirectory) : _directoryBoundaryJson{inputsJsonDirectory} {};
 	~BoundaryCondition();
+
+	Dirichlet::Boundary dirichletBoundary;
+	Neumann::Boundary neumanBoundary;
 
 	void setInputsFileName(const std::string& fileName);
 	std::string getInputsFileName() const;
